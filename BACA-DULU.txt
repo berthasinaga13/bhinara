@@ -1,0 +1,56 @@
+BHINARA (final)
+
+CARA COBA DI HP ANDROID (harus lewat alamat https; kalau file dibuka langsung, kamera tidak akan jalan)
+1. Ekstrak zip ini.
+2. Buka app.netlify.com/drop lalu seret folder BHINARA-v8 (buat akun gratis supaya link-nya permanen).
+3. Buka link-nya di Chrome Android. Izinkan kamera saat diminta (pindai QR dan wayang).
+4. Tekan "Unduh foto" di layar awal dan tunggu selesai. Foto butuh internet sekali.
+   Video budaya (halaman pulau) selalu butuh internet karena diputar dari YouTube.
+5. Menu titik tiga > Tambahkan ke layar utama.
+
+PAPAN PERMAINAN
+- Papan-BHINARA-A3.pdf : papan A3 landscape. Cetak skala 100%.
+- Kartu-Misi-Pion-Dadu-A4.pdf : 18 kartu misi (63 x 88 mm), punggung kartu, 4 pion, jaring dadu, token pulau.
+  Cetak di kertas tebal (art carton 230-260 gsm) lalu gunting.
+- Angka dadu = nomor pulau: 1 Jawa, 2 Sumatra, 3 Kalimantan, 4 Bali-Nusa Tenggara, 5 Sulawesi, 6 Maluku-Papua.
+
+CARA MAIN (2-4 tim)
+1. Semua pion di petak MULAI. Kartu misi dikocok, ditaruh terbalik di tempatnya.
+2. Lempar dadu, pindahkan pion ke petak pulau sesuai angkanya, pindai QR-nya di aplikasi.
+3. Jelajahi pulau, jawab kuis, mainkan gimnya. Selesai: ambil token pulau itu.
+4. Ambil satu kartu misi. Berhasil = tambah poin sesuai kartu (tombol di aplikasi).
+   Kalau sudah punya token pulau itu, lewati gimnya dan langsung ambil kartu misi.
+5. Selesai saat satu tim punya 6 token. Poin terbanyak menang.
+
+QR PULAU
+- Sudah ada di papan. Folder QR-Pulau berisi 6 QR terpisah kalau mau dipakai di desain sendiri.
+- Dibaca oleh tombol "Pindai QR" di dalam aplikasi, bukan oleh kamera HP biasa.
+  Supaya bisa dibuka dari kamera biasa: buka LINK-KAMU/board.html, isi alamat game,
+  tekan "Buat ulang QR", lalu cetak.
+- Cetak minimal 3 x 3 cm dan biarkan tepi putihnya.
+
+GAMBAR
+- Bahan masak dan motif batik adalah ilustrasi buatan aplikasi. "Kain aslinya" di Studio Batik adalah
+  foto dari Wikimedia Commons (butuh internet).
+
+PERLU DICEK DI HP ASLI
+- Pindai QR, pelacakan tangan wayang, dan pemutaran video.
+- Kalau pernah pasang versi lama: tutup aplikasi lalu buka lagi 2x supaya versi baru terpakai.
+- Foto dari Wikimedia Commons: cek satu per satu. Yang berlabel "foto ilustrasi" bukan foto persis objeknya.
+- Suara, musik, dan kelancaran gim.
+
+LAGU
+Suwe Ora Jamu dan Gundul-gundul Pacul sering dikaitkan dengan R.C. Hardjosubroto.
+Cek status hak ciptanya sebelum dilombakan. Nada di gim disusun ulang dari not angka yang beredar.
+
+KREDIT: lihat tombol Kredit di layar awal.
+
+GAME JUKUNG BANUA (Kalimantan)
+- Geser layar: kiri/kanan pindah jalur, atas lompat, bawah menunduk.
+- Gerak badan: tekan tombol kamera, mundur sampai bahu terlihat.
+  Buka lewat alamat https, dan butuh internet saat pertama kali menyalakan kamera.
+
+GAME TAMBANG TIMUR (Maluku-Papua)
+- Ketuk layar untuk menembakkan kail. Mutiara (saat terbuka), emas, nikel, tembaga menambah poin.
+- Sampah, drum limbah, karang, dan benda cagar budaya mengurangi poin. Awas TNT dan tikus tanah.
+- Tombol dinamit membuang benda yang sedang ditarik. 3 level, ada toko di antara level.

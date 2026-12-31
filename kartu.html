@@ -1,0 +1,52 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kartu misi, pion, dadu BHINARA</title>
+<style>@font-face{font-family:Fredoka;src:url(font/fredoka-latin-400-normal.woff2)}@font-face{font-family:Fredoka;src:url(font/fredoka-latin-600-normal.woff2);font-weight:600}@font-face{font-family:Cinzel;src:url(font/cinzel-latin-800-normal.woff2);font-weight:800}
+@page{size:210mm 297mm;margin:0}body{margin:0;background:#555;font-family:Fredoka,sans-serif}svg{display:block;width:210mm;height:297mm;background:#fff;margin:0 auto 10px;print-color-adjust:exact;-webkit-print-color-adjust:exact;page-break-after:always}#bar{padding:8px;text-align:center;background:#222;color:#fff}#bar a{color:#ffd76a}@media screen and (max-width:800px){svg{width:100%;height:auto}}@media print{#bar{display:none}body{background:none}svg{margin:0}}</style>
+<div id="bar"><button onclick="print()">Cetak A4 (skala 100%)</button> · <a href="board.html">Papan A3</a></div>
+<div id="pages"></div>
+<script src="papan.js"></script>
+<script>
+/* [nomor pulau, judul, [baris tugas], poin, kunci jawaban] */
+const M=[
+[1,'Matur Nuwun',['Ucapkan "matur nuwun" kepada','setiap pemain dengan sopan,','lalu sebutkan artinya.'],10,'Jawa: terima kasih'],
+[1,'Orkes Gamelan',['Sebutkan 3 alat musik','gamelan Jawa.'],20,'saron, gong, kendang, bonang, kenong…'],
+[1,'Jadi Dalang',['Tirukan dalang memainkan','wayang selama 15 detik,','lengkap dengan suara tokohnya.'],10,''],
+[2,'Horas!',['Ajak semua pemain berseru','"Horas!" lalu sebutkan','dari daerah mana salam itu.'],10,'Batak, Sumatera Utara'],
+[2,'Dapur Minang',['Sebutkan 3 bahan','untuk membuat rendang.'],20,'daging, santan, cabai, lengkuas, serai…'],
+[2,'Tepuk Saman',['Pimpin pemain lain menepuk','irama bersama-sama','selama 15 detik.'],10,'Tari Saman berasal dari Gayo, Aceh'],
+[3,'Si Hidung Panjang',['Peragakan satwa khas','Kalimantan ini tanpa suara.','Pemain lain menebak: bekantan.'],10,'bekantan'],
+[3,'Pasar Terapung',['Sebutkan kota yang terkenal','dengan pasar terapung,','lalu peragakan mendayung.'],20,'Banjarmasin'],
+[3,'Petik Sape\u2019',['Mainkan sape\u2019 di udara','selama 10 detik. Sebutkan:','dipetik atau ditiup?'],10,'sape\u2019: alat musik petik suku Dayak'],
+[4,'Om Swastyastu',['Tangkupkan tangan dan ucapkan','salam khas Bali kepada','semua pemain.'],10,'"Om Swastyastu"'],
+[4,'Suara Kecak',['Ajak pemain lain membuat','irama "cak-cak-cak"','selama 15 detik.'],10,''],
+[4,'Naga Purba',['Sebutkan kadal raksasa khas','Nusa Tenggara Timur dan','tirukan cara jalannya.'],20,'komodo'],
+[5,'Atap Perahu',['Gambar rumah Tongkonan','dalam 30 detik sampai','pemain lain mengenalinya.'],20,'Toraja: atapnya melengkung seperti perahu'],
+[5,'Kayu Berbunyi',['Sebutkan alat musik bilah kayu','yang dipukul dari Minahasa.'],20,'kolintang'],
+[5,'Kurre Sumanga\u2019',['Ucapkan terima kasih ala','Toraja kepada pemain di','sebelah kananmu.'],10,'"kurre sumanga\u2019"'],
+[6,'Irama Tifa',['Pukul meja seperti tifa,','pemain lain menirukan','iramamu.'],10,'tifa: gendang Maluku dan Papua'],
+[6,'Papeda',['Sebutkan bahan utama','papeda.'],20,'sagu'],
+[6,'Noken',['Sebutkan nama tas rajut khas','Papua, lalu peragakan cara','membawanya di kepala.'],20,'noken']];
+const W=840,H=1188,CW=252,CH=352,AT=i=>[30+(i%3)*(CW+12),50+Math.floor(i/3)*(CH+14)];
+const page=b=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Fredoka"><defs>${kawungPat}</defs>${b}</svg>`;
+function card([n,title,lines,pts,key],i){const[x,y]=AT(i),[k,name,col]=PL[n-1];return`<g><rect x="${x}" y="${y}" width="${CW}" height="${CH}" rx="14" fill="#fbf1d9" stroke="${DARK}" stroke-width="1"/>
+<path d="M${x} ${y+78}V${y+14}q0-14 14-14h${CW-28}q14 0 14 14v64z" fill="${col}"/><circle cx="${x+38}" cy="${y+39}" r="25" fill="#fbf1d9"/>${txt(x+38,y+50,n,32,col,HEAD)}${txt(x+157,y+34,'KARTU MISI',17,'#fff',HEAD)}${txt(x+157,y+58,name,14,'#fff')}
+<g transform="translate(${x+58},${y+86}) scale(.4)">${house(k)}</g>
+${txt(x+126,y+188,title,23,col,'font-weight="600"')}${lines.map((l,j)=>txt(x+126,y+216+j*21,l,15.5)).join('')}
+<rect x="${x+86}" y="${y+282}" width="80" height="34" rx="17" fill="${col}"/>${txt(x+126,y+306,'+'+pts,21,'#fff','font-weight="600"')}
+${key?txt(x+126,y+338,'Juri: '+key,key.length>40?9.5:11,'#6b4a2a'):''}</g>`}
+const pages=[0,9].map((o,p)=>page(`${txt(420,30,'Kartu misi '+(p+1)+'/2 · 63 × 88 mm · cetak di kertas tebal lalu gunting',15)}${M.slice(o,o+9).map(card).join('')}`));
+pages.push(page(txt(420,30,'Punggung kartu (opsional): cetak di balik kedua lembar kartu misi',15)+Array.from({length:9},(_,i)=>{const[x,y]=AT(i);return`<rect x="${x}" y="${y}" width="${CW}" height="${CH}" rx="14" fill="url(#kw)"/><rect x="${x+24}" y="${y+130}" width="${CW-48}" height="92" rx="14" fill="#fbf1d9" stroke="${GOLD}" stroke-width="4"/>${txt(x+126,y+173,'BHINARA',28,DARK,HEAD)}${txt(x+126,y+202,'KARTU MISI',15,'#8a5a2b',HEAD)}`}).join('')));
+/* pion lipat, dadu, token stiker */
+const TC=[['#c0462f','Tim Garuda'],['#1f6f86','Tim Cenderawasih'],['#3f7a3a','Tim Komodo'],['#7a4a9a','Tim Orangutan']];
+const face=(x,y,c,n,flip)=>`<g transform="${flip?`rotate(180 ${x+60} ${y+70})`:''}"><rect x="${x}" y="${y}" width="120" height="140" fill="#fbf1d9"/><path d="M${x+18} ${y+92}h84l-16 22h-52z" fill="${c}"/><path d="M${x+60} ${y+16}v74M${x+64} ${y+20}l34 58h-34zM${x+56} ${y+36}l-30 46h30z" fill="${c}" stroke="${c}" stroke-width="4"/>${txt(x+60,y+132,n,n.length>13?11:14,c,'font-weight="600"')}</g>`;
+let p=txt(420,34,'Pion: gunting garis luar, lipat garis putus-putus, rekatkan alasnya jadi berdiri',15);
+TC.forEach(([c,n],i)=>{const x=60+i*195,y=60;p+=`<rect x="${x}" y="${y}" width="120" height="360" fill="none" stroke="${DARK}" stroke-width="1.5"/><rect x="${x}" y="${y}" width="120" height="40" fill="${c}55"/>${face(x,y+40,c,n,true)}${face(x,y+180,c,n,false)}<rect x="${x}" y="${y+320}" width="120" height="40" fill="${c}55"/><path d="M${x} ${y+40}h120M${x} ${y+180}h120M${x} ${y+320}h120" stroke="${DARK}" stroke-dasharray="7 6"/>`});
+/* jaring dadu 30 mm */
+p+=txt(420,462,'Dadu 3 cm (kalau tidak punya dadu): gunting, lipat, lem bagian abu-abu',15);
+const S0=120,OX=180,OY=600,sq=[[1,0,1],[0,1,2],[1,1,3],[2,1,5],[3,1,4],[1,2,6]];
+[[1,0,'l'],[1,0,'r'],[1,0,'t'],[1,2,'l'],[1,2,'r'],[1,2,'b'],[0,1,'l']].forEach(([c,r,side])=>{const x=OX+c*S0,y=OY+(r-1)*S0+0,t=18;const d={l:`M${x} ${y}l-${t} ${t}v${S0-2*t}l${t} ${t}`,r:`M${x+S0} ${y}l${t} ${t}v${S0-2*t}l-${t} ${t}`,t:`M${x} ${y}l${t} -${t}h${S0-2*t}l${t} ${t}`,b:`M${x} ${y+S0}l${t} ${t}h${S0-2*t}l${t} -${t}`}[side];p+=`<path d="${d}" fill="#ddd" stroke="${DARK}" stroke-width="1.5"/>`});
+sq.forEach(([c,r,n])=>{const x=OX+c*S0,y=OY+(r-1)*S0,[,name,col]=PL[n-1];p+=`<rect x="${x}" y="${y}" width="${S0}" height="${S0}" fill="#fbf1d9" stroke="${DARK}" stroke-width="1.5" stroke-dasharray="7 5"/>${txt(x+60,y+78,n,64,col,HEAD)}${txt(x+60,y+102,name,name.length>12?10:13,col)}`});
+p+=txt(420,900,'Token stiker pulau (tiap tim dapat satu setelah menyelesaikan pulau)',15);
+TC.forEach(([c],i)=>PL.forEach(([,name,col],n)=>{const x=110+n*124,y=950+i*62;p+=`<circle cx="${x}" cy="${y}" r="27" fill="${col}" stroke="${c}" stroke-width="7"/>${txt(x,y+9,n+1,26,'#fff',HEAD)}`}));
+pages.push(page(p));
+const go=()=>document.getElementById('pages').innerHTML=pages.join('');go();document.fonts.ready.then(go);
+</script>
